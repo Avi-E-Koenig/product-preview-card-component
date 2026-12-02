@@ -1,0 +1,215 @@
+/* ---------- Design tokens (style-guide.md + Figma) ---------- */
+:root {
+  --clr-green-500: hsl(158, 36%, 37%);
+  --clr-green-700: hsl(158, 42%, 18%);
+  --clr-black: hsl(212, 21%, 14%);
+  --clr-grey: hsl(228, 12%, 48%);
+  --clr-cream: hsl(30, 38%, 92%);
+  --clr-white: hsl(0, 0%, 100%);
+
+  --ff-serif: "Fraunces", serif;
+  --ff-sans: "Montserrat", sans-serif;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* Figma text presets */
+  --fs-preset-1: 2rem; /* 32px Fraunces bold, name + price */
+  --fs-preset-2: 0.875rem; /* 14px button */
+  --fs-preset-3: 0.875rem; /* 14px body */
+  --fs-preset-4: 0.75rem; /* 12px category */
+  --fs-preset-5: 0.8125rem; /* 13px original price */
+
+  --space-100: 0.5rem; /* 8px */
+  --space-200: 1rem; /* 16px */
+  --space-300: 1.5rem; /* 24px */
+  --space-400: 2rem; /* 32px */
+
+  --radius: 0.5rem; /* 8px */
+
+  /* Gap above price and button: 24px mobile, 32px from 40em */
+  --content-gap: var(--space-300);
+}
+
+/* ---------- Minimal reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Page ---------- */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-preset-3);
+  font-weight: var(--fw-medium);
+  line-height: 1.6;
+  color: var(--clr-grey);
+  background-color: var(--clr-cream);
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: var(--space-300) 0.75rem;
+}
+
+/* ---------- Card (mobile: image stacked on top) ---------- */
+.product {
+  width: min(100%, 21.875rem); /* 350px */
+  display: grid;
+  overflow: hidden;
+  background-color: var(--clr-white);
+  border-radius: var(--radius);
+}
+
+.product__image {
+  width: 100%;
+}
+
+.product__content {
+  display: grid;
+  gap: var(--content-gap);
+  padding: var(--space-400);
+}
+
+.product__intro {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.product__category {
+  font-size: var(--fs-preset-4);
+  line-height: 1.2;
+  letter-spacing: 0.3125rem; /* 5px */
+  text-transform: uppercase;
+}
+
+.product__name,
+.product__price-current {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-preset-1);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.product__name {
+  color: var(--clr-black);
+}
+
+.product__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-200);
+}
+
+.product__price-current {
+  color: var(--clr-green-500);
+}
+
+.product__price-original {
+  font-size: var(--fs-preset-5);
+  line-height: 1.2;
+}
+
+/* ---------- Add to cart ---------- */
+.product__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-100);
+  width: 100%;
+  min-height: 3.125rem; /* 50px: Figma sizes the cart icon in an 18px box */
+  padding: var(--space-200) var(--space-400);
+  border: 0;
+  border-radius: var(--radius);
+  font-size: var(--fs-preset-2);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  color: var(--clr-white);
+  background-color: var(--clr-green-500);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product__button:hover,
+.product__button:focus-visible {
+  background-color: var(--clr-green-700);
+}
+
+.product__button:focus-visible {
+  outline: 2px solid var(--clr-green-700);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product__button {
+    transition: none;
+  }
+}
+
+/* ---------- Tablet & desktop: image beside content ---------- */
+@media (min-width: 40em) {
+  :root {
+    --content-gap: var(--space-400);
+  }
+
+  .product {
+    width: 37.5rem; /* 600px */
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product__image {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  padding: var(--space-300);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--clr-black);
+}
+
+.attribution a {
+  color: var(--clr-green-700);
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.attribution a:focus-visible {
+  outline: 2px solid var(--clr-green-700);
+  outline-offset: 2px;
+}
