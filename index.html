@@ -1,36 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Product preview card for Gabrielle Essence Eau De Parfum — a Frontend Mentor challenge solution."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Product preview card component</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,0,1&family=Montserrat:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | Product preview card component</title>
+  </head>
+  <body>
+    <main>
+      <article class="product">
+        <picture class="product__media">
+          <source
+            media="(min-width: 40em)"
+            srcset="./images/image-product-desktop.jpg"
+            width="600"
+            height="900"
+          />
+          <img
+            class="product__image"
+            src="./images/image-product-mobile.jpg"
+            alt="A square glass bottle of Gabrielle Chanel perfume lying on a grey surface between green leaves"
+            width="700"
+            height="684"
+          />
+        </picture>
 
-  Perfume
+        <div class="product__content">
+          <div class="product__intro">
+            <p class="product__category">Perfume</p>
+            <h1 class="product__name">Gabrielle Essence Eau De Parfum</h1>
+            <p class="product__description">
+              A floral, solar and voluptuous interpretation composed by Olivier
+              Polge, Perfumer-Creator for the House of CHANEL.
+            </p>
+          </div>
 
-  Gabrielle Essence Eau De Parfum
+          <p class="product__price">
+            <span class="visually-hidden">Sale price:</span>
+            <span class="product__price-current">$149.99</span>
+            <span class="visually-hidden">Original price:</span>
+            <s class="product__price-original">$169.99</s>
+          </p>
 
-  A floral, solar and voluptuous interpretation composed by Olivier Polge, 
-  Perfumer-Creator for the House of CHANEL.
+          <button class="product__button" type="button">
+            <img src="./images/icon-cart.svg" alt="" width="15" height="16" />
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    </main>
 
-  $149.99
-  $169.99
-
-  Add to Cart
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <footer class="attribution">
+      <p>
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
+        >. Coded by <a href="https://github.com/Avi-E-Koenig">Avi Koenig</a>.
+      </p>
+    </footer>
+  </body>
 </html>
