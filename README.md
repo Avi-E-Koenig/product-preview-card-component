@@ -34,7 +34,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Avi-E-Koenig/product-preview-card-component)
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/product-preview-card-with-picture-art-direction-and-figma-tokens-zBCzKTKHT_)
+- Repository URL: [github.com/Avi-E-Koenig/product-preview-card-component](https://github.com/Avi-E-Koenig/product-preview-card-component)
 - Live Site URL: [avi-e-koenig.github.io/product-preview-card-component](https://avi-e-koenig.github.io/product-preview-card-component/)
 
 ## My process
